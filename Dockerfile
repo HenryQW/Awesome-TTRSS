@@ -1,4 +1,4 @@
-FROM docker.io/alpine:3.24 AS builder
+FROM docker.io/alpine:3.25 AS builder
 
 RUN apk add --update tar curl git gcc musl-dev gnu-libiconv-dev
 
@@ -75,7 +75,7 @@ RUN git clone https://github.com/tt-rss/tt-rss --depth=1 /ttrss \
   && rm -rf /ttrss/tests \
   && find /ttrss -mindepth 1 -maxdepth 1 -name ".*" ! -name ".git" -exec rm -rf {} +
 
-FROM docker.io/alpine:3.24
+FROM docker.io/alpine:3.25
 
 LABEL maintainer="Henry<hi@henry.wang>"
 
