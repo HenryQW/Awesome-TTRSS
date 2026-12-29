@@ -8,7 +8,7 @@ git checkout -- /var/www/classes/UrlHelper.php
 if [ "$ALLOW_PORTS" != "80,443" ]; then
     # open ports in the env
     ALLOW_PORTS="80, 443, $ALLOW_PORTS, ''"
-    sed -i -r "s/(80, 443).*?('')/$ALLOW_PORTS/" /var/www/classes/UrlHelper.php
+    sed -i -r "s/80, 443(, '')?\]/$ALLOW_PORTS]/" /var/www/classes/UrlHelper.php
     # make custom ports be treated as standard ports (allows private IPs on these ports)
     sed -i -r "s/\\\$is_standard_port = .*;/\\\$is_standard_port = in_array(\\\$port, [$ALLOW_PORTS]);/" /var/www/classes/UrlHelper.php
 
